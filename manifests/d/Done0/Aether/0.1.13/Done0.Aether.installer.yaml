@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: Done0.Aether
+PackageVersion: 0.1.13
+InstallerType: nullsoft
+Scope: user
+InstallModes:
+- interactive
+- silent
+- silentWithProgress
+InstallerSwitches:
+  Silent: /S
+  SilentWithProgress: /S
+UpgradeBehavior: install
+Commands:
+- aether
+ReleaseDate: '2026-12-03'
+ExpectedReturnCodes:
+- InstallerReturnCode: 1618
+  ReturnResponse: installInProgress
+AppsAndFeaturesEntries:
+- DisplayName: Aether
+  Publisher: Aether contributors
+  DisplayVersion: 0.1.13
+  ProductCode: Aether
+InstallationMetadata:
+  DefaultInstallLocation: '%LOCALAPPDATA%\Aether'
+  Files:
+  - RelativeFilePath: bin\aether.cmd
+    FileType: launch
+    DisplayName: Aether CLI
+  - RelativeFilePath: versions\0.1.13\node\node.exe
+    FileSha256: 86FC4785327DB5F5C7558DC6156C543B433C313E813A222E088086222AB4AFA6
+    FileType: other
+  - RelativeFilePath: versions\0.1.13\runtime\win-sandbox.exe
+    FileSha256: F3644EDD40BCEBDBB3BB7333B5BA671CA3D1DA0508718F55F9B218339251AE48
+    FileType: other
+  - RelativeFilePath: uninstall.exe
+    FileType: uninstall
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/Done-0/Aether/releases/download/v0.1.13/Aether-windows-x64.exe
+  InstallerSha256: E30E4AA97F0C4BD62D5D5A80729A5E19191D8D6A9566277C55AFED83F84BDBC1
+ManifestType: installer
+ManifestVersion: 1.28.0
